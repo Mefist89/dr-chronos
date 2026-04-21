@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The Chronos Mission – Un Escape Room educațional. Rezolvă 25 de probe din 5 domenii pentru a-l salva pe Dr. Chronos!"
+    />
+    <title>The Chronos Mission – Escape Room Educațional</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>"
+    />
+  </head>
+  <body>
+    <!-- Floating particles container -->
+    <div id="particles"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="app-header">
+      <div class="logo-section">
+        <div class="logo-icon">⏳</div>
+        <div class="logo-text">
+          <h1>The Chronos Mission</h1>
+          <p>Escape Room Educațional</p>
+        </div>
+      </div>
+      <div class="timer-section">
+        <div>
+          <div id="timer-display" class="timer-display">45:00</div>
+          <div class="timer-label">Timp rămas</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== PROGRESS BAR ===== -->
+    <nav id="progress-bar">
+      <div class="energy-module active" data-station="0" id="em-0">
+        <span class="icon">🌍</span>
+        <span class="label">********</span>
+      </div>
+      <div class="energy-module locked" data-station="1" id="em-1">
+        <span class="icon">➗</span>
+        <span class="label">********</span>
+      </div>
+      <div class="energy-module locked" data-station="2" id="em-2">
+        <span class="icon">🍎</span>
+        <span class="label">********</span>
+      </div>
+      <div class="energy-module locked" data-station="3" id="em-3">
+        <span class="icon">💻</span>
+        <span class="label">********</span>
+      </div>
+      <div class="energy-module locked" data-station="4" id="em-4">
+        <span class="icon">EN</span>
+        <span class="label">********</span>
+      </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main-content">
+      <!-- Content rendered by JS -->
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
