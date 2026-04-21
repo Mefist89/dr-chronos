@@ -184,7 +184,7 @@ const STATIONS = [
   {
     id: "eng",
     name: "Limba Engleză",
-    emoji: "🇬🇧",
+    emoji: "EN",
     cssClass: "station-eng",
     code: "BMGWL",
     video: "video/en.mp4",
