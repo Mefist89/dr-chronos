@@ -3,241 +3,15 @@
    ============================================ */
 
 // ── Station data ────────────────────────────────────────────────────
-const STATIONS = [
-  {
-    id: "geo",
-    name: "Geografie",
-    emoji: "🌍",
-    cssClass: "station-geo",
-    code: "EASBM",
-    video: "video/geo.mp4",
-    acceptedGuesses: ["geografie", "geografia"],
-    character: {
-      name: "Căpitanul Artur",
-      image: "characters/Artur.png",
-      speech: [
-        "Salutare, tineri cartografi! Sunt Căpitanul Artur! 👋",
-        "Mașina timpului a lui Dr. Chronos se rotește haotic deasupra Terrei, dar sistemul de navigație a cedat! Dacă nu îi dăm coordonatele corecte, s-ar putea să aterizăm în mijlocul unui ocean dispărut sau pe un vulcan activ! 🌋",
-        "Am nevoie să identificați 5 puncte critice de pe harta noastră. Descifrați ghicitorile mele despre recordurile planetei pentru a stabiliza nava.",
-        "Fiecare răspuns corect ne apropie de casă. Rețineți inițialele fiecărei locații pentru a forma Codul de Sincronizare Terestră (EASBM).",
-        "Sunteți gata să explorăm lumea? Să pornim!",
-      ],
-    },
-    miniGame: {
-      type: "memory",
-      images: [
-        "game/geo/cetatea soroca.jpg",
-        "game/geo/pestera cenusareasa.jpg",
-        "game/geo/taul.jpg",
-      ],
-    },
-    description: "Explorează lumea și demonstrează-ți cunoștințele geografice!",
-    questions: [
-      { q: "Cel mai înalt munte din lume", a: "everest" },
-      { q: "Cel mai mare fluviu (ca debit)", a: "amazon" },
-      { q: "Steaua care indică Nordul", a: "steaua polară" },
-      { q: "Cel mai înalt deal din Moldova", a: "bălănești" },
-      { q: "Planeta numită după zeul războiului", a: "marte" },
-    ],
-  },
-  {
-    id: "math",
-    name: "Matematică",
-    emoji: "➗",
-    cssClass: "station-math",
-    code: "91211",
-    video: "video/math.mp4",
-    acceptedGuesses: ["matematica", "matematică"],
-    character: {
-      name: "Arithma",
-      image: "characters/Arithma.png",
-      speech: [
-        "Salutare, genii ale numerelor! Eu sunt Arithma, și bine ați venit în inima logică a navei! 🔢✨",
-        "Căpitanul Artur ne-a ajutat să găsim locația, dar avem o mare problemă: frecvența portalului este complet instabilă! Dacă nu calculăm exact energia necesară, Dr. Chronos s-ar putea să ajungă în epoca dinozaurilor în loc de prezent!",
-        "Pentru a stabiliza portalul, trebuie să rezolvați Algoritmii Timpului. Fiecare calcul corect va genera un fragment din Codul de Frecvență (SIGMA).",
-        "Nu uitați: în matematică nu există presupuneri, doar certitudini. Concentrați-vă, folosiți-vă logica și haideți să punem cifrele la treabă!",
-        "Sunteți gata să pornim marea recalculare?",
-      ],
-    },
-    miniGame: {
-      type: "logic",
-      title: "Test de Logică",
-      description:
-        "Demonstrează-ți inteligența! Răspunde corect la cele 3 ghicitori logice pentru a debloca energia.",
-      questions: [
-        {
-          q: "Dacă 3 pisici prind 3 șoareci în 3 minute, de câte pisici e nevoie pentru a prinde 100 de șoareci în 100 de minute?",
-          a: "3",
-        },
-        {
-          q: "Un tată și fiul său au împreună 36 de ani. Tatăl este cu 30 de ani mai în vârstă. Câți ani are fiul?",
-          a: "3",
-        },
-        {
-          q: "Un melc urcă pe un perete de 10m. Ziua urcă 3m, noaptea coboară 2m. În a câta zi ajunge în vârf?",
-          a: "8",
-        },
-      ],
-    },
-    description:
-      "Calculează, analizează și demonstrează că ești un geniu matematic!",
-    questions: [
-      { q: "Gradele unui unghi drept", a: "90" },
-      { q: "Suma unghiurilor unui triunghi", a: "180" },
-      { q: "Singurul număr prim par", a: "2" },
-      { q: "Calcul: (25 × 4) + (50 ÷ 2)", a: "125" },
-      { q: "Numărul de muchii ale unui cub", a: "12" },
-    ],
-  },
-  {
-    id: "phys",
-    name: "Fizică",
-    emoji: "🍎",
-    cssClass: "station-phys",
-    code: "GSLPD",
-    video: "video/fiz.mp4",
-    acceptedGuesses: ["fizica", "fizică"],
-    character: {
-      name: "Profesorul Kinetic",
-      image: "characters/Kinetic.png",
-      speech: [
-        "Salutare, maeștri ai forțelor și energiei! Sunt Profesorul Kinetic și am nevoie de voi la motoare! 🏎️💨",
-        "Arithma a calculat frecvența, dar avem o altă problemă: nu avem suficientă forță de propulsie! Nava lui Dr. Chronos este prinsă într-un vid temporal și avem nevoie de un impuls masiv de energie pentru a trece de orizontul evenimentelor.",
-        "Newton spunea că orice acțiune are o reacțiune, deci acțiunea voastră de astăzi va salva nava! Trebuie să descifrați legile mișcării și să echilibrați forțele naturii pentru a activa Nucleul Energetic (WATT).",
-        "Fiți atenți la detalii: gravitația, viteza și masa sunt cheile voastre către succes. Dacă greșim un singur calcul, rămânem imobili pentru totdeauna!",
-        "Sunteți gata să puneți timpul în mișcare? Forța fie cu voi!",
-      ],
-    },
-    miniGame: {
-      type: "logic",
-      title: "Testul Marilor Invenții",
-      description:
-        "Demonstrează-ți cunoștințele! Răspunde corect la cele 3 întrebări despre istoria fizicii:",
-      questions: [
-        {
-          q: "Ce om de știință a formulat Legea atracției universale, inspirat de căderea unui măr?",
-          a: "newton",
-        },
-        {
-          q: "Cine este inventatorul faimos pentru crearea primului bec electric cu incandescență?",
-          a: "edison",
-        },
-        {
-          q: "Ce savant antic a strigat „Evrika!” atunci când a descoperit principiul flotabilității?",
-          a: "arhimede",
-        },
-      ],
-    },
-    description: "Deschide porțile universului cu legile fizicii!",
-    questions: [
-      { q: "Forța care ne ține pe sol", a: "gravitația" },
-      { q: "Starea apei la 0 grade Celsius", a: "solidă" },
-      { q: "Cine e mai rapid: sunetul sau lumina?", a: "lumina" },
-      { q: "Extremitățile unui magnet se numesc...", a: "poli" },
-      { q: "Instrumentul de măsură a forței", a: "dinamometru" },
-    ],
-  },
-  {
-    id: "info",
-    name: "Informatică",
-    emoji: "💻",
-    cssClass: "station-info",
-    code: "PZRMC",
-    video: "video/info.mp4",
-    acceptedGuesses: ["informatica", "informatică"],
-    character: {
-      name: "Ada",
-      image: "characters/Ada.png",
-      speech: [
-        "Impresionant! Motoarele sunt acum la putere maximă, dar avem o eroare critică de sistem! ⚠️",
-        "Sunt Ada, coordonatoarea rețelei Glassbird. Deși avem energie, navigarea prin fluxul temporal este blocată. Sistemul de operare al mașinii timpului a fost corupt de un virus digital în timp ce Dr. Chronos trecea prin anul 2026!",
-        'Micul meu asistent, Bit (robotul din imagine 🤖), a detectat că baza de date este fragmentată. Avem nevoie de logica voastră de programatori pentru a rescrie liniile de cod defecte. Fără acest „patch" de securitate, nava va pluti în derivă prin spațiul virtual!',
-        "Rezolvați provocările algoritmice pentru a debloca Codul de Acces Securizat (HTML).",
-        "Tastatura este arma voastră! Sunteți gata să debug-uim timpul?",
-      ],
-    },
-    miniGame: {
-      type: "grid_programming",
-      title: "Misiunea de Salvare a lui Bit",
-      description:
-        "Programează-l pe robotul Bit 🤖 să ajungă la nava spațială 🚀 ocolind asteroizii! Folosește butoanele pentru a crea o secvență de comenzi și apasă Execută.",
-      gridSize: 5,
-      start: { x: 0, y: 0 },
-      target: { x: 4, y: 4 },
-      obstacles: [
-        { x: 2, y: 0 },
-        { x: 2, y: 1 },
-        { x: 1, y: 2 },
-        { x: 3, y: 3 },
-        { x: 1, y: 4 },
-      ],
-    },
-    description: "Hack-uiește sistemul cu cunoștințele tale IT!",
-    questions: [
-      { q: 'Unitatea centrală – „Creierul" PC-ului', a: "procesor" },
-      { q: 'Cifra care reprezintă „stins" în binar', a: "zero" },
-      { q: "Memoria care se șterge la restart", a: "ram" },
-      { q: "Ecranul calculatorului", a: "monitor" },
-      { q: 'Tasta folosită pentru „Copiere" (+ Ctrl)', a: "c" },
-    ],
-  },
-  {
-    id: "eng",
-    name: "Limba Engleză",
-    emoji: "EN",
-    cssClass: "station-eng",
-    code: "BMGWL",
-    video: "video/en.mp4",
-    acceptedGuesses: ["engleza", "engleză", "limba engleza", "limba engleză"],
-    character: {
-      name: "Miss Ema",
-      image: "characters/Ema.png",
-      speech: [
-        "Congratulations, team! Sunt Miss Ema și vă urez bun venit la ultima frontieră înainte de salvarea marelui savant! ✨",
-        "Ada a reparat codul, dar avem o barieră finală: sistemul de comunicare al navei a trecut pe 'Limbaj Universal'! Dr. Chronos încearcă să ne transmită coordonatele de aterizare, dar mesajul este criptat într-o engleză veche și amestecată.",
-        "Fără o traducere perfectă, Dr. Chronos va rămâne blocat într-o eră în care nimeni nu îi înțelege glumele excentrice! Trebuie să descifrați mesajele transmise și să completați jurnalele de bord pentru a debloca Cheia de Aur (TIME).",
-        "Demonstrați că sunteți adevărați cetățeni ai lumii și stăpâniți arta comunicării. Suntem la un pas de victorie!",
-        "Are you ready to bring him home? Let's do this!",
-      ],
-    },
-    miniGame: {
-      type: "fill_in_blanks",
-      title: "Mesajul Decriptat",
-      description:
-        "Ajută-l pe Dr. Chronos să traducă mesajul! Privește emoji-ul de deasupra fiecărui spațiu gol și scrie cuvântul corect în limba engleză.",
-      textSegments: [
-        "Dr. Chronos is traveling in his ",
-        "... Wait! The system failed. He looks at his ",
-        " to check the time. Suddenly, he sees a huge ",
-        " with long teeth. He quickly grabs his magic ",
-        " to open the portal and escape to the safe ",
-        "!",
-      ],
-      blanks: [
-        { emoji: "🚀", answer: "spaceship" },
-        { emoji: "⌚", answer: "watch" },
-        { emoji: "🦖", answer: "dinosaur" },
-        { emoji: "🔑", answer: "key" },
-        { emoji: "🌍", answer: "earth" },
-      ],
-    },
-    description: "Translate your way through the time vortex!",
-    questions: [
-      { q: "Traducere: Frate", a: "brother" },
-      { q: "Prima zi a săptămânii de școală", a: "monday" },
-      { q: "Culoarea rezultată din Blue + Yellow", a: "green" },
-      { q: 'Verbul „a scrie" (în engleză)', a: "write" },
-      { q: '„Regele junglei" (în engleză)', a: "lion" },
-    ],
-  },
-];
+let STATIONS = [];
 
 const MASTER_KEY = "E9GPB";
 const TOTAL_TIME = 45 * 60; // 45 minutes in seconds
 
 // ── State ────────────────────────────────────────────────────────────
 let state = {
-  phase: "intro", // intro | station | master | victory | gameover
+  language: null,
+  phase: "lang_select", // intro | station | master | victory | gameover
   currentStation: 0,
   subjectGuessed: [false, false, false, false, false],
   characterIntroSeen: [false, false, false, false, false],
@@ -254,6 +28,7 @@ let state = {
   timeRemaining: TOTAL_TIME,
   timerStarted: false,
 };
+window.gameState = state;
 
 let timerInterval = null;
 
@@ -285,6 +60,11 @@ function loadState() {
         Array.isArray(parsed.stationSolved)
       ) {
         state = { ...state, ...parsed };
+        window.gameState = state;
+        if (state.language) {
+          STATIONS = state.language === 'en' ? STATIONS_EN : STATIONS_RO;
+          applyLanguageToDOM();
+        }
         return true;
       }
     }
@@ -297,6 +77,14 @@ function loadState() {
 function clearSave() {
   localStorage.removeItem(STORAGE_KEY);
 }
+
+// ── Global Restart ───────────────────────────────────────────────────
+document.getElementById('btn-global-restart')?.addEventListener('click', () => {
+  if (confirm(state.language === 'en' ? "Are you sure you want to restart? All progress will be lost." : "Ești sigur că vrei să restartezi? Tot progresul va fi pierdut.")) {
+    clearSave();
+    window.location.reload();
+  }
+});
 
 // ── Audio feedback (generated programmatically) ─────────────────────
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -476,11 +264,51 @@ function updateProgressBar() {
 }
 
 // ── Render ────────────────────────────────────────────────────────────
+function applyLanguageToDOM() {
+  const subtitle = document.getElementById('ui-subtitle');
+  if(subtitle) subtitle.textContent = t('subtitle');
+  const timerLabel = document.getElementById('ui-timer-label');
+  if(timerLabel) timerLabel.textContent = t('time_remaining');
+  const btnRestart = document.getElementById('ui-btn-restart');
+  if(btnRestart) btnRestart.textContent = t('btn_restart_game');
+}
+
+function renderLangSelect() {
+  mainContent.innerHTML = `
+    <div class="lang-select-screen" style="text-align:center; padding-top:100px;">
+      <h2 style="color:var(--neon-blue); margin-bottom: 40px; font-family:'Orbitron', monospace;">${t('choose_language')}</h2>
+      <div style="display:flex; justify-content:center; gap:30px;">
+        <button class="btn-primary" id="btn-lang-ro" style="font-size:1.5rem; padding: 15px 40px;">Română</button>
+        <button class="btn-primary" id="btn-lang-en" style="font-size:1.5rem; padding: 15px 40px;">English</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("btn-lang-ro").addEventListener("click", () => {
+    state.language = "ro";
+    STATIONS = STATIONS_RO;
+    applyLanguageToDOM();
+    state.phase = "intro";
+    saveState();
+    render();
+  });
+  document.getElementById("btn-lang-en").addEventListener("click", () => {
+    state.language = "en";
+    STATIONS = STATIONS_EN;
+    applyLanguageToDOM();
+    state.phase = "intro";
+    saveState();
+    render();
+  });
+}
+
 function render() {
   updateProgressBar();
   updateTimerDisplay();
 
   switch (state.phase) {
+    case "lang_select":
+      renderLangSelect();
+      break;
     case "intro":
       renderIntro();
       break;
@@ -511,17 +339,17 @@ function renderIntro() {
         </div>
         <div class="speech-bubble">
           <div class="speech-bubble-content">
-            <p>Salutare, tineri exploratori! Sunt Dr. Chronos! 👋</p>
-            <p>Oh, nu! În ultima mea călătorie spre anul 3000, am apăsat butonul greșit și acum mașina timpului este blocată într-o buclă infinită! 🌀</p>
-            <p>Am nevoie de mințile voastre agere pentru a recalibra nucleul de energie. Trebuie să treceți prin <strong>5 departamente critice</strong>: <span class="dept dept-geo">Geografie</span>, <span class="dept dept-math">Matematică</span>, <span class="dept dept-phys">Fizică</span>, <span class="dept dept-info">Informatică</span> și <span class="dept dept-eng">Engleză</span>.</p>
-            <p>Fiecare misiune îndeplinită vă va oferi un <strong>Cod de Sincronizare</strong>. Aveți doar <span class="time-highlight">45 de minute</span> până când portalul se închide definitiv!</p>
-            <p class="appeal">Mă ajutați să mă întorc acasă? 🏠</p>
+            <p>${t('intro_p1')}</p>
+            <p>${t('intro_p2')}</p>
+            <p>${t('intro_p3')}</p>
+            <p>${t('intro_p4')}</p>
+            <p class="appeal">${t('intro_p5')}</p>
           </div>
           <div class="speech-bubble-tail"></div>
         </div>
       </div>
       <button class="btn-start" id="btn-start">
-        <span>▶</span> Inițiază Misiunea
+        <span>▶</span> ${t('start_mission')}
       </button>
     </div>
   `;
@@ -569,8 +397,8 @@ function renderSubjectGuess(idx, station) {
       <div class="guess-screen">
         <div class="guess-header">
           <div class="guess-icon">🔍</div>
-          <h2>Stația ${idx + 1}: Identifică Departamentul</h2>
-          <p class="guess-desc">Urmărește videoclipul și ghicește despre ce materie este vorba!</p>
+          <h2>${t('station_guess_title', {n: idx + 1})}</h2>
+          <p class="guess-desc">${t('station_guess_desc')}</p>
         </div>
         <div class="guess-video-wrap">
           <video
@@ -584,16 +412,16 @@ function renderSubjectGuess(idx, station) {
           <div class="video-glow"></div>
         </div>
         <div class="guess-input-section">
-          <label class="guess-label">Ce materie crezi că este?</label>
+          <label class="guess-label">${t('guess_label')}</label>
           <div class="guess-input-wrap">
             <input
               type="text"
               class="guess-input"
               id="guess-input"
-              placeholder="Scrie numele materiei..."
+              placeholder="${t('guess_placeholder')}"
               autocomplete="off"
             />
-            <button class="guess-btn" id="guess-btn">Verifică</button>
+            <button class="guess-btn" id="guess-btn">${t('btn_verify')}</button>
           </div>
           <div class="guess-feedback" id="guess-feedback"></div>
         </div>
@@ -620,7 +448,7 @@ function renderSubjectGuess(idx, station) {
 
       // Show success animation then render questions
       fb.innerHTML =
-        '<span class="correct">✓ Corect! Departamentul a fost identificat!</span>';
+        `<span class="correct">${t('correct_ident')}</span>`;
       input.disabled = true;
       btn.disabled = true;
 
@@ -635,7 +463,7 @@ function renderSubjectGuess(idx, station) {
     } else {
       playWrongSound();
       fb.innerHTML =
-        '<span class="wrong">✗ Nu este corect. Urmărește din nou videoclipul!</span>';
+        `<span class="wrong">${t('wrong_ident')}</span>`;
       input.style.borderColor = "#ff2d7b";
       setTimeout(() => {
         fb.innerHTML = "";
@@ -674,7 +502,7 @@ function renderCharacterIntro(idx, station) {
           </div>
         </div>
         <button class="btn-start character-start-btn" id="btn-start-challenge">
-          <span>⚔️</span> Începe Provocarea!
+          <span>⚔️</span> ${t('start_challenge')}
         </button>
       </div>
     </div>
@@ -745,23 +573,23 @@ function renderStationQuestions(idx, station) {
 
       <div class="single-question-container">
         <div class="question-card ${solved ? "solved" : ""}" id="qcard-${qi}">
-          <div class="q-number">Provocarea ${qi + 1} din ${station.questions.length}</div>
+          <div class="q-number">${t('challenge_n_of_m', {n: qi + 1, m: station.questions.length})}</div>
           <div class="q-text">${item.q}</div>
           <div class="q-input-wrap">
             <input
               type="text"
               class="q-input"
               id="qinput-${qi}"
-              placeholder="Răspunsul tău..."
-              ${solved ? 'disabled value="✓ Corect"' : ""}
+              placeholder="${t('your_answer')}"
+              ${solved ? `disabled value="${t('correct_value')}"` : ""}
               autocomplete="off"
             />
             <button class="q-btn" id="qbtn-${qi}" ${solved ? "disabled" : ""}>
-              ${solved ? "✓" : "Verifică"}
+              ${solved ? "✓" : t('btn_verify')}
             </button>
           </div>
           <div class="q-feedback" id="qfb-${qi}">
-            ${solved ? '<span class="correct">✓ Răspuns corect!</span>' : ""}
+            ${solved ? `<span class="correct">${t('correct_feedback')}</span>` : ""}
           </div>
         </div>
       </div>
@@ -773,7 +601,7 @@ function renderStationQuestions(idx, station) {
         <div class="q-dots-row">
           ${dotsHTML}
         </div>
-        <div class="q-progress-text">${solvedCount} / ${station.questions.length} rezolvate</div>
+        <div class="q-progress-text">${t('solved_count', {n: solvedCount, m: station.questions.length})}</div>
       </div>
     </div>
   `;
@@ -786,10 +614,16 @@ function renderStationQuestions(idx, station) {
 
     const checkAnswer = () => {
       const userAnswer = normalize(input.value);
-      const correctAnswer = normalize(item.a);
       if (!userAnswer) return;
 
-      if (userAnswer === correctAnswer) {
+      let isCorrect = false;
+      if (Array.isArray(item.a)) {
+        isCorrect = item.a.some(ans => userAnswer === normalize(ans));
+      } else {
+        isCorrect = userAnswer === normalize(item.a);
+      }
+
+      if (isCorrect) {
         state.questionSolved[idx][qi] = true;
         playCorrectSound();
         saveState();
@@ -805,7 +639,7 @@ function renderStationQuestions(idx, station) {
         render();
       } else {
         playWrongSound();
-        fb.innerHTML = '<span class="wrong">✗ Încearcă din nou!</span>';
+        fb.innerHTML = `<span class="wrong">${t('wrong_feedback')}</span>`;
         input.style.borderColor = "#ff2d7b";
         setTimeout(() => {
           fb.innerHTML = "";
@@ -859,7 +693,7 @@ function renderLogicGame(idx, station) {
       const solved = logicSolved[qi];
       cardsHTML += `
         <div class="question-card ${solved ? "solved" : ""}" id="lgcard-${qi}">
-          <div class="q-number">Enigma ${qi + 1}</div>
+          <div class="q-number">${t('enigma', {n: qi + 1})}</div>
           <div class="q-text">${item.q}</div>
           <div class="q-input-wrap">
             <input
@@ -875,7 +709,7 @@ function renderLogicGame(idx, station) {
             </button>
           </div>
           <div class="q-feedback" id="lgfb-${qi}">
-            ${solved ? '<span class="correct">✓ Corect!</span>' : ""}
+            ${solved ? `<span class="correct">${t('correct')}</span>` : ""}
           </div>
         </div>
       `;
@@ -915,7 +749,7 @@ function renderLogicGame(idx, station) {
           input.disabled = true;
           btn.disabled = true;
           btn.innerHTML = "✓";
-          fb.innerHTML = '<span class="correct">✓ Corect!</span>';
+          fb.innerHTML = `<span class="correct">${t('correct')}</span>`;
           document.getElementById(`lgcard-${qi}`).classList.add("solved");
 
           if (logicSolved.every(Boolean)) {
@@ -928,7 +762,7 @@ function renderLogicGame(idx, station) {
           }
         } else {
           playWrongSound();
-          fb.innerHTML = '<span class="wrong">✗ Incorect!</span>';
+          fb.innerHTML = `<span class="wrong">${t('incorrect')}</span>`;
           input.style.borderColor = "#ff2d7b";
           setTimeout(() => {
             fb.innerHTML = "";
@@ -968,8 +802,8 @@ function renderMemoryGame(idx, station) {
       <div class="station-screen ${station.cssClass}">
         <div class="station-header">
           <div class="station-emoji">🧠</div>
-          <h2>Test de Memorie</h2>
-          <p class="station-desc">Găsește grupurile de câte 3 imagini identice pentru a debloca modulul de energie!</p>
+          <h2>${t('mem_title')}</h2>
+          <p class="station-desc">${t('mem_desc')}</p>
         </div>
         <div class="memory-grid">
           ${deck
@@ -1120,8 +954,8 @@ function renderGridGame(idx, station) {
             <div class="gg-sequence">
               <div class="gg-seq-list" id="seq-list">${seqHTML}</div>
               <div style="display:flex; justify-content:center; gap:10px;">
-                <button id="gg-clear" class="btn-secondary">Șterge</button>
-                <button id="gg-exec" class="btn-primary">Execută Programul</button>
+                <button id="gg-clear" class="btn-secondary">${t('btn_delete')}</button>
+                <button id="gg-exec" class="btn-primary">${t('btn_execute')}</button>
               </div>
             </div>
             <div id="gg-feedback" class="q-feedback"></div>
@@ -1183,7 +1017,7 @@ function renderGridGame(idx, station) {
     const robotEl = document.getElementById("rg-robot");
     const feedback = document.getElementById("gg-feedback");
     feedback.innerHTML =
-      '<span class="status" style="color:var(--neon-blue)">Se execută...</span>';
+      `<span class="status" style="color:var(--neon-blue)">${t('executing')}</span>`;
 
     const moveRobotDOM = (x, y) => {
       const cell = document.getElementById(`cell-${x}-${y}`);
@@ -1209,7 +1043,7 @@ function renderGridGame(idx, station) {
       if (nx < 0 || ny < 0 || nx >= mg.gridSize || ny >= mg.gridSize) {
         playWrongSound();
         feedback.innerHTML =
-          '<span class="wrong">✗ Eroare: Bit a ieșit din grilă!</span>';
+          `<span class="wrong">${t('err_out_of_grid')}</span>`;
         failed = true;
         break;
       }
@@ -1217,7 +1051,7 @@ function renderGridGame(idx, station) {
       if (mg.obstacles.some((o) => o.x === nx && o.y === ny)) {
         playWrongSound();
         feedback.innerHTML =
-          '<span class="wrong">✗ Eroare: Coliziune cu un asteroid!</span>';
+          `<span class="wrong">${t('err_asteroid')}</span>`;
         failed = true;
         break;
       }
@@ -1231,7 +1065,7 @@ function renderGridGame(idx, station) {
       if (rx === mg.target.x && ry === mg.target.y) {
         playCorrectSound();
         feedback.innerHTML =
-          '<span class="correct">✓ Succes! Misiune îndeplinită.</span>';
+          `<span class="correct">${t('success_mission')}</span>`;
         setTimeout(() => {
           state.miniGameSolved[idx] = true;
           saveState();
@@ -1241,7 +1075,7 @@ function renderGridGame(idx, station) {
       } else {
         playWrongSound();
         feedback.innerHTML =
-          '<span class="wrong">✗ Sfârșit program: Bit nu a ajuns la navă!</span>';
+          `<span class="wrong">${t('err_end_not_reached')}</span>`;
       }
     }
 
@@ -1294,7 +1128,7 @@ function renderFillBlanksGame(idx, station) {
         <div class="fill-blanks-container">
            ${textHTML}
            <div style="text-align:center; margin-top:30px;">
-             <button id="fb-check" class="btn-primary">Verifică Traducerea</button>
+             <button id="fb-check" class="btn-primary">${t('btn_check_translation')}</button>
            </div>
            <div id="fb-feedback" class="q-feedback" style="margin-top:15px; text-align:center; min-height: 24px;"></div>
         </div>
@@ -1328,7 +1162,7 @@ function renderFillBlanksGame(idx, station) {
       if (solvedBlanks.every(Boolean)) {
         playStationCompleteSound();
         fb.innerHTML =
-          '<span class="correct">✓ Jurnal completat cu succes!</span>';
+          `<span class="correct">${t('success_journal')}</span>`;
 
         // Re-render ca să aplicăm stilul solved pe inputurile proaspăt rezolvate
         renderContent();
@@ -1341,7 +1175,7 @@ function renderFillBlanksGame(idx, station) {
       } else if (!allCorrect) {
         playWrongSound();
         fb.innerHTML =
-          '<span class="wrong">✗ Unele cuvinte sunt incorecte sau lipsesc. Încearcă din nou!</span>';
+          `<span class="wrong">${t('err_journal')}</span>`;
       } else {
         fb.innerHTML = "";
       }
@@ -1373,13 +1207,13 @@ function renderStationComplete(idx, station) {
         <p class="station-desc">${station.description}</p>
       </div>
       <div class="station-code-reveal">
-        <h3>🔓 Modul de Energie Activat!</h3>
+        <h3>${t('energy_module_active')}</h3>
         <div class="code-display">${station.code}</div>
         <p style="color:var(--text-secondary); margin-bottom:20px; font-size:0.85rem;">
-          Notează acest cod! Vei avea nevoie de el la final.
+          ${t('note_code')}
         </p>
         <button class="btn-next" id="btn-next-station">
-          ${isLast ? "🔑 Introdu Cheia Supremă" : "➡ Următoarea Stație"}
+          ${isLast ? t('enter_master_key') : t('next_station')}
         </button>
       </div>
     </div>
@@ -1404,22 +1238,22 @@ function renderMaster() {
   mainContent.innerHTML = `
     <div class="master-screen">
       <div class="master-icon">🔑</div>
-      <h2>Nucleul Chronos</h2>
+      <h2>${t('master_title')}</h2>
       <p class="master-desc">
         Ai activat toate cele 5 module de energie!
         Acum introdu parola de sincronizare a nucleului pentru a deschide portalul temporal.
       </p>
       <p class="master-hint">
-        Indiciu: Parola este formată din prima literă/cifră a fiecărui cod de stație.
+        ${t('master_hint')}
       </p>
       <div class="master-input-wrap">
         <input type="text" class="master-input" id="master-input" placeholder="_ _ _ _ _" maxlength="10" autocomplete="off" />
-        <button class="master-btn" id="master-btn">Activează</button>
+        <button class="master-btn" id="master-btn">${t('btn_activate')}</button>
       </div>
       <div class="master-feedback" id="master-feedback"></div>
 
       <div style="margin-top:40px; color:var(--text-secondary); font-size:0.8rem;">
-        <p>Codurile tale:</p>
+        <p>${t('your_codes')}</p>
         <div style="display:flex; gap:16px; justify-content:center; margin-top:12px; flex-wrap:wrap;">
           ${STATIONS.map(
             (s, i) =>
@@ -1452,7 +1286,7 @@ function renderMaster() {
     } else {
       playWrongSound();
       fb.innerHTML =
-        '<span class="wrong">✗ Parolă incorectă! Verifică codurile.</span>';
+        `<span class="wrong">${t('wrong_password')}</span>`;
       setTimeout(() => {
         fb.innerHTML = "";
       }, 2500);
@@ -1481,7 +1315,7 @@ function renderVictory() {
            <img src="characters/nava.png" id="nava-anim" alt="Nava Timpului" />
          </div>
          <div id="victory-ending-text" style="display:none; text-align:center; padding: 40px 0;">
-           <h2 style="font-size:3.5rem; color:var(--neon-green); margin-bottom:15px; font-family:'Orbitron', monospace; text-transform:uppercase; text-shadow:0 0 15px #39ff14;">Mulțumesc!</h2>
+           <h2 style="font-size:3.5rem; color:var(--neon-green); margin-bottom:15px; font-family:'Orbitron', monospace; text-transform:uppercase; text-shadow:0 0 15px #39ff14;">${t('vic_thanks')}</h2>
            <p style="font-size:2rem; color:var(--neon-blue); font-family:'Share Tech Mono', monospace; text-shadow:0 0 10px #00d4ff;">I'll be back...</p>
          </div>
       </div>
@@ -1491,7 +1325,7 @@ function renderVictory() {
            <img src="characters/Dr-Chronos.png" alt="Dr. Chronos" class="dialogue-avatar" />
            <div class="dialogue-content">
              <strong>Dr. Chronos <span style="color:var(--text-secondary);">(sărind de bucurie)</span>:</strong>
-             <p>„Wooo-hooo! Suntem în siguranță! Simțiți asta? Timpul nu se mai scurge invers, iar ceasurile mele nu mai merg razna! Ați reușit, dragi elevi! Sunteți incredibili!”</p>
+             <p>${t('vic_d1')}</p>
            </div>
         </div>
         
@@ -1499,7 +1333,7 @@ function renderVictory() {
            <img src="characters/Artur.png" alt="Căpitanul Artur" class="dialogue-avatar" />
            <div class="dialogue-content">
              <strong>Căpitanul Artur <span style="color:var(--text-secondary);">(Geografie)</span>:</strong>
-             <p>„Ne-ați ancorat exact unde trebuie. Datorită vouă, nava a aterizat pe coordonatele perfecte. Lumea e din nou un loc sigur de explorat!”</p>
+             <p>${t('vic_d2')}</p>
            </div>
         </div>
 
@@ -1507,7 +1341,7 @@ function renderVictory() {
            <img src="characters/Arithma.png" alt="Arithma" class="dialogue-avatar" />
            <div class="dialogue-content">
              <strong>Arithma <span style="color:var(--text-secondary);">(Matematică)</span>:</strong>
-             <p>„Probabilitatea de succes era de 1 la un milion, dar logica voastră a învins orice obstacol. Calculele sunt acum perfect aliniate! ✨”</p>
+             <p>${t('vic_d3')}</p>
            </div>
         </div>
 
@@ -1515,7 +1349,7 @@ function renderVictory() {
            <img src="characters/Kinetic.png" alt="Prof. Kinetic" class="dialogue-avatar" />
            <div class="dialogue-content">
              <strong>Profesorul Kinetic <span style="color:var(--text-secondary);">(Fizică)</span>:</strong>
-             <p>„Ce impuls! Ce energie! Ați generat suficientă forță intelectuală cât să alimentăm nava pentru încă o sută de ani de călătorii!”</p>
+             <p>${t('vic_d4')}</p>
            </div>
         </div>
 
@@ -1523,7 +1357,7 @@ function renderVictory() {
            <img src="characters/Ada.png" alt="Ada & Bit" class="dialogue-avatar" />
            <div class="dialogue-content">
              <strong>Ada & Bit <span style="color:var(--text-secondary);">(Informatică)</span>:</strong>
-             <p>„Sistemul e curat, virusul a fost șters. Proiectul Glassbird rulează acum la parametri optimi. Good job, hackers! 🤖💻”</p>
+             <p>${t('vic_d5')}</p>
            </div>
         </div>
 
@@ -1531,7 +1365,7 @@ function renderVictory() {
            <img src="characters/Ema.png" alt="Miss Ema" class="dialogue-avatar" />
            <div class="dialogue-content">
              <strong>Miss Ema <span style="color:var(--text-secondary);">(Engleză)</span>:</strong>
-             <p>„You did it! Dr. Chronos can finally say: 'There's no place like home.' Ați demonstrat că limbajul cunoașterii nu are frontiere.”</p>
+             <p>${t('vic_d6')}</p>
            </div>
         </div>
       </div>
@@ -1546,16 +1380,16 @@ function renderVictory() {
            Ați salvat trecutul, ați securizat prezentul și ați deschis porțile către un viitor strălucit. 
            Nu uitați: curiozitatea este cea mai puternică mașină a timpului!
          </p>
-         <h1 class="vic-done">MISIUNE ÎNDEPLINITĂ!</h1>
+         <h1 class="vic-done">${t('vic_done')}</h1>
       </div>
 
       <div class="victory-time">
-        ⏱ Timp total quest: <span>${mins} min ${secs} sec</span>
+        ⏱ ${t('total_time')} <span>${mins} ${t('min')} ${secs} ${t('sec')}</span>
       </div>
       
       <div style="text-align: center;">
         <button class="btn-restart" id="btn-restart">
-           <span>↺</span> Joacă din nou
+           <span>↺</span> ${t('play_again')}
         </button>
       </div>
     </div>

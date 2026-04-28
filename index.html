@@ -24,13 +24,18 @@
         <div class="logo-icon">⏳</div>
         <div class="logo-text">
           <h1>The Chronos Mission</h1>
-          <p>Escape Room Educațional</p>
+          <p id="ui-subtitle">Escape Room Educațional</p>
         </div>
       </div>
       <div class="timer-section">
-        <div>
-          <div id="timer-display" class="timer-display">45:00</div>
-          <div class="timer-label">Timp rămas</div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="text-align: right;">
+            <div id="timer-display" class="timer-display">45:00</div>
+            <div class="timer-label" id="ui-timer-label">Timp rămas</div>
+          </div>
+          <button class="btn-secondary" id="btn-global-restart" style="padding: 8px 16px; font-size: 0.9rem; border-color: var(--danger); color: var(--danger);">
+            <span style="margin-right: 5px;">↺</span><span id="ui-btn-restart">Restart</span>
+          </button>
         </div>
       </div>
     </header>
@@ -63,7 +68,7 @@
     <main id="main-content">
       <!-- Content rendered by JS -->
     </main>
-
+    <script src="locales.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

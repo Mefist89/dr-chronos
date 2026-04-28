@@ -1,0 +1,228 @@
+const STATIONS = [
+  {
+    id: "geo",
+    name: "Geografie",
+    emoji: "🌍",
+    cssClass: "station-geo",
+    code: "EASBM",
+    video: "video/geo.mp4",
+    acceptedGuesses: ["geografie", "geografia"],
+    character: {
+      name: "Căpitanul Artur",
+      image: "characters/Artur.png",
+      speech: [
+        "Salutare, tineri cartografi! Sunt Căpitanul Artur! 👋",
+        "Mașina timpului a lui Dr. Chronos se rotește haotic deasupra Terrei, dar sistemul de navigație a cedat! Dacă nu îi dăm coordonatele corecte, s-ar putea să aterizăm în mijlocul unui ocean dispărut sau pe un vulcan activ! 🌋",
+        "Am nevoie să identificați 5 puncte critice de pe harta noastră. Descifrați ghicitorile mele despre recordurile planetei pentru a stabiliza nava.",
+        "Fiecare răspuns corect ne apropie de casă. Rețineți inițialele fiecărei locații pentru a forma Codul de Sincronizare Terestră (EASBM).",
+        "Sunteți gata să explorăm lumea? Să pornim!",
+      ],
+    },
+    miniGame: {
+      type: "memory",
+      images: [
+        "game/geo/cetatea soroca.jpg",
+        "game/geo/pestera cenusareasa.jpg",
+        "game/geo/taul.jpg",
+      ],
+    },
+    description: "Explorează lumea și demonstrează-ți cunoștințele geografice!",
+    questions: [
+      { q: "Cel mai înalt munte din lume", a: "everest" },
+      { q: "Cel mai mare fluviu (ca debit)", a: "amazon" },
+      { q: "Steaua care indică Nordul", a: "steaua polară" },
+      { q: "Cel mai înalt deal din Moldova", a: "bălănești" },
+      { q: "Planeta numită după zeul războiului", a: "marte" },
+    ],
+  },
+  {
+    id: "math",
+    name: "Matematică",
+    emoji: "➗",
+    cssClass: "station-math",
+    code: "91211",
+    video: "video/math.mp4",
+    acceptedGuesses: ["matematica", "matematică"],
+    character: {
+      name: "Arithma",
+      image: "characters/Arithma.png",
+      speech: [
+        "Salutare, genii ale numerelor! Eu sunt Arithma, și bine ați venit în inima logică a navei! 🔢✨",
+        "Căpitanul Artur ne-a ajutat să găsim locația, dar avem o mare problemă: frecvența portalului este complet instabilă! Dacă nu calculăm exact energia necesară, Dr. Chronos s-ar putea să ajungă în epoca dinozaurilor în loc de prezent!",
+        "Pentru a stabiliza portalul, trebuie să rezolvați Algoritmii Timpului. Fiecare calcul corect va genera un fragment din Codul de Frecvență (SIGMA).",
+        "Nu uitați: în matematică nu există presupuneri, doar certitudini. Concentrați-vă, folosiți-vă logica și haideți să punem cifrele la treabă!",
+        "Sunteți gata să pornim marea recalculare?",
+      ],
+    },
+    miniGame: {
+      type: "logic",
+      title: "Test de Logică",
+      description:
+        "Demonstrează-ți inteligența! Răspunde corect la cele 3 ghicitori logice pentru a debloca energia.",
+      questions: [
+        {
+          q: "Dacă 3 pisici prind 3 șoareci în 3 minute, de câte pisici e nevoie pentru a prinde 100 de șoareci în 100 de minute?",
+          a: "3",
+        },
+        {
+          q: "Un tată și fiul său au împreună 36 de ani. Tatăl este cu 30 de ani mai în vârstă. Câți ani are fiul?",
+          a: "3",
+        },
+        {
+          q: "Un melc urcă pe un perete de 10m. Ziua urcă 3m, noaptea coboară 2m. În a câta zi ajunge în vârf?",
+          a: "8",
+        },
+      ],
+    },
+    description:
+      "Calculează, analizează și demonstrează că ești un geniu matematic!",
+    questions: [
+      { q: "Gradele unui unghi drept", a: "90" },
+      { q: "Suma unghiurilor unui triunghi", a: "180" },
+      { q: "Singurul număr prim par", a: "2" },
+      { q: "Calcul: (25 × 4) + (50 ÷ 2)", a: "125" },
+      { q: "Numărul de muchii ale unui cub", a: "12" },
+    ],
+  },
+  {
+    id: "phys",
+    name: "Fizică",
+    emoji: "🍎",
+    cssClass: "station-phys",
+    code: "GSLPD",
+    video: "video/fiz.mp4",
+    acceptedGuesses: ["fizica", "fizică"],
+    character: {
+      name: "Profesorul Kinetic",
+      image: "characters/Kinetic.png",
+      speech: [
+        "Salutare, maeștri ai forțelor și energiei! Sunt Profesorul Kinetic și am nevoie de voi la motoare! 🏎️💨",
+        "Arithma a calculat frecvența, dar avem o altă problemă: nu avem suficientă forță de propulsie! Nava lui Dr. Chronos este prinsă într-un vid temporal și avem nevoie de un impuls masiv de energie pentru a trece de orizontul evenimentelor.",
+        "Newton spunea că orice acțiune are o reacțiune, deci acțiunea voastră de astăzi va salva nava! Trebuie să descifrați legile mișcării și să echilibrați forțele naturii pentru a activa Nucleul Energetic (WATT).",
+        "Fiți atenți la detalii: gravitația, viteza și masa sunt cheile voastre către succes. Dacă greșim un singur calcul, rămânem imobili pentru totdeauna!",
+        "Sunteți gata să puneți timpul în mișcare? Forța fie cu voi!",
+      ],
+    },
+    miniGame: {
+      type: "logic",
+      title: "Testul Marilor Invenții",
+      description:
+        "Demonstrează-ți cunoștințele! Răspunde corect la cele 3 întrebări despre istoria fizicii:",
+      questions: [
+        {
+          q: "Ce om de știință a formulat Legea atracției universale, inspirat de căderea unui măr?",
+          a: "newton",
+        },
+        {
+          q: "Cine este inventatorul faimos pentru crearea primului bec electric cu incandescență?",
+          a: "edison",
+        },
+        {
+          q: "Ce savant antic a strigat „Evrika!” atunci când a descoperit principiul flotabilității?",
+          a: "arhimede",
+        },
+      ],
+    },
+    description: "Deschide porțile universului cu legile fizicii!",
+    questions: [
+      { q: "Forța care ne ține pe sol", a: "gravitația" },
+      { q: "Starea apei la 0 grade Celsius", a: "solidă" },
+      { q: "Cine e mai rapid: sunetul sau lumina?", a: "lumina" },
+      { q: "Extremitățile unui magnet se numesc...", a: "poli" },
+      { q: "Instrumentul de măsură a forței", a: "dinamometru" },
+    ],
+  },
+  {
+    id: "info",
+    name: "Informatică",
+    emoji: "💻",
+    cssClass: "station-info",
+    code: "PZRMC",
+    video: "video/info.mp4",
+    acceptedGuesses: ["informatica", "informatică"],
+    character: {
+      name: "Ada",
+      image: "characters/Ada.png",
+      speech: [
+        "Impresionant! Motoarele sunt acum la putere maximă, dar avem o eroare critică de sistem! ⚠️",
+        "Sunt Ada, coordonatoarea rețelei Glassbird. Deși avem energie, navigarea prin fluxul temporal este blocată. Sistemul de operare al mașinii timpului a fost corupt de un virus digital în timp ce Dr. Chronos trecea prin anul 2026!",
+        'Micul meu asistent, Bit (robotul din imagine 🤖), a detectat că baza de date este fragmentată. Avem nevoie de logica voastră de programatori pentru a rescrie liniile de cod defecte. Fără acest „patch" de securitate, nava va pluti în derivă prin spațiul virtual!',
+        "Rezolvați provocările algoritmice pentru a debloca Codul de Acces Securizat (HTML).",
+        "Tastatura este arma voastră! Sunteți gata să debug-uim timpul?",
+      ],
+    },
+    miniGame: {
+      type: "grid_programming",
+      title: "Misiunea de Salvare a lui Bit",
+      description:
+        "Programează-l pe robotul Bit 🤖 să ajungă la nava spațială 🚀 ocolind asteroizii! Folosește butoanele pentru a crea o secvență de comenzi și apasă Execută.",
+      gridSize: 5,
+      start: { x: 0, y: 0 },
+      target: { x: 4, y: 4 },
+      obstacles: [
+        { x: 2, y: 0 },
+        { x: 2, y: 1 },
+        { x: 1, y: 2 },
+        { x: 3, y: 3 },
+        { x: 1, y: 4 },
+      ],
+    },
+    description: "Hack-uiește sistemul cu cunoștințele tale IT!",
+    questions: [
+      { q: 'Unitatea centrală – „Creierul" PC-ului', a: "procesor" },
+      { q: 'Cifra care reprezintă „stins" în binar', a: "zero" },
+      { q: "Memoria care se șterge la restart", a: "ram" },
+      { q: "Ecranul calculatorului", a: "monitor" },
+      { q: 'Tasta folosită pentru „Copiere" (+ Ctrl)', a: "c" },
+    ],
+  },
+  {
+    id: "eng",
+    name: "Limba Engleză",
+    emoji: "EN",
+    cssClass: "station-eng",
+    code: "BMGWL",
+    video: "video/en.mp4",
+    acceptedGuesses: ["engleza", "engleză", "limba engleza", "limba engleză"],
+    character: {
+      name: "Miss Ema",
+      image: "characters/Ema.png",
+      speech: [
+        "Congratulations, team! Sunt Miss Ema și vă urez bun venit la ultima frontieră înainte de salvarea marelui savant! ✨",
+        "Ada a reparat codul, dar avem o barieră finală: sistemul de comunicare al navei a trecut pe 'Limbaj Universal'! Dr. Chronos încearcă să ne transmită coordonatele de aterizare, dar mesajul este criptat într-o engleză veche și amestecată.",
+        "Fără o traducere perfectă, Dr. Chronos va rămâne blocat într-o eră în care nimeni nu îi înțelege glumele excentrice! Trebuie să descifrați mesajele transmise și să completați jurnalele de bord pentru a debloca Cheia de Aur (TIME).",
+        "Demonstrați că sunteți adevărați cetățeni ai lumii și stăpâniți arta comunicării. Suntem la un pas de victorie!",
+        "Are you ready to bring him home? Let's do this!",
+      ],
+    },
+    miniGame: {
+      type: "fill_in_blanks",
+      title: "Mesajul Decriptat",
+      description:
+        "Ajută-l pe Dr. Chronos să traducă mesajul! Privește emoji-ul de deasupra fiecărui spațiu gol și scrie cuvântul corect în limba engleză.",
+      textSegments: [
+        "Dr. Chronos is traveling in his ",
+        "... Wait! The system failed. He looks at his ",
+        " to check the time. Suddenly, he sees a huge ",
+        " with long teeth. He quickly grabs his magic ",
+        " to open the portal and escape to the safe ",
+        "!",
+      ],
+      blanks: [
+        { emoji: "🚀", answer: "spaceship" },
+        { emoji: "⌚", answer: "watch" },
+        { emoji: "🦖", answer: "dinosaur" },
+        { emoji: "🔑", answer: "key" },
+        { emoji: "🌍", answer: "earth" },
+      ],
+    },
+    description: "Translate your way through the time vortex!",
+    questions: [
+      { q: "Traducere: Frate", a: "brother" },
+      { q: "Prima zi a săptămânii de școală", a: "monday" },
+      { q: "Culoarea rezultată din Blue + Yellow", a: "green" },
+      { q: 'Verbul „a scrie" (în engleză)', a: "write" },
+      { q: '„Regele junglei" (în engleză)', a: "lion" },
+    ],
+  },
+];
